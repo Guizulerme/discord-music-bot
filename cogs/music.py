@@ -21,7 +21,7 @@ from views.embeds import queue_embed, persistent_history_embed
 from views.panel_manager import PanelManager
 from utils.logging_setup import log_failure
 
-logger = logging.getLogger('dj_cativeiro.music')
+logger = logging.getLogger('music_bot.music')
 
 
 class Music(commands.Cog):
@@ -233,7 +233,7 @@ class Music(commands.Cog):
 
     @app_commands.command(
         name='join',
-        description='Convoca o DJ Cativeiro.'
+        description='Conecta o bot ao seu canal de voz.'
     )
     @app_commands.guild_only()
     async def join(self, interaction: discord.Interaction):
@@ -827,7 +827,7 @@ class Music(commands.Cog):
 
     @app_commands.command(
         name='nowplaying',
-        description='Abre o painel do DJ Cativeiro.'
+        description='Abre o painel musical.'
     )
     @app_commands.guild_only()
     async def nowplaying(self, interaction: discord.Interaction):
@@ -855,7 +855,7 @@ class Music(commands.Cog):
 
     @app_commands.command(
         name='leave',
-        description='Encerra o cativeiro.'
+        description='Desconecta o bot do canal de voz.'
     )
     @app_commands.guild_only()
     async def leave(self, interaction: discord.Interaction):

@@ -103,7 +103,7 @@ class PrefetchCache:
             try:
 
                 directory = TemporaryDirectory(
-                    prefix='dj_cativeiro_',
+                    prefix='music_bot_',
                     ignore_cleanup_errors=True
                 )
 

@@ -1,7 +1,12 @@
 
 # Changelog
 
-Histórico de desenvolvimento do DJ Cativeiro.
+Histórico de desenvolvimento do Discord Music Bot, originalmente desenvolvido como DJ Cativeiro.
+
+## [Unreleased]
+- Adoção do nome Discord Music Bot no projeto, nas descrições dos comandos e na CI.
+- Padronização dos nomes do serviço, da imagem e do container Docker, com guia de atualização para instalações existentes.
+- Adoção do namespace `music_bot` nos logs e do prefixo `music_bot_` nos arquivos temporários, com preservação do banco, do arquivo de log e dos botões persistentes.
 
 ## [1.0.1]
 - A fila avança quando o áudio trava, e retomar uma faixa pausada reinicia o prazo de detecção.

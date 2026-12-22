@@ -16,7 +16,7 @@ from services.downloader import download_audio
 from services.prefetch import PrefetchCache
 from utils.logging_setup import log_failure
 
-logger = logging.getLogger('dj_cativeiro.player')
+logger = logging.getLogger('music_bot.player')
 
 class MusicPlayer:
 

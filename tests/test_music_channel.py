@@ -147,6 +147,27 @@ class PanelManagerTests(unittest.IsolatedAsyncioTestCase):
         progress = next(field.value for field in embed.fields if field.name == 'Progresso aproximado')
         self.assertIn('00:10 / 01:00', progress)
 
+    async def test_restored_panel_registers_all_legacy_button_ids(self):
+        self.saved()
+        self.assertTrue(await self.manager.refresh_panel(1))
+        registered_view = self.manager.panels[1][1]
+        self.cog.bot.add_view.assert_called_once_with(registered_view, message_id=20)
+        self.assertTrue(registered_view.is_persistent())
+        self.assertCountEqual(
+            [button.custom_id for button in registered_view.children],
+            [
+                'dj_cativeiro:shuffle',
+                'dj_cativeiro:previous',
+                'dj_cativeiro:toggle',
+                'dj_cativeiro:skip',
+                'dj_cativeiro:loop',
+                'dj_cativeiro:queue',
+                'dj_cativeiro:history',
+                'dj_cativeiro:stop',
+                'dj_cativeiro:leave',
+            ],
+        )
+
     async def test_deleted_panel_recreated(self):
         self.saved()
         self.channel.fetch_message.side_effect = discord.NotFound(Mock(status=404, reason='Not Found'), 'gone')

@@ -1,5 +1,5 @@
 
-name: DJ Cativeiro - CI
+name: Discord Music Bot - CI
 
 on:
   push:
@@ -22,10 +22,10 @@ jobs:
           persist-credentials: false
 
       - name: Construir imagem Docker
-        run: docker build -t dj-cativeiro:ci .
+        run: docker build -t discord-music-bot:ci .
 
       - name: Verificar dependencias
-        run: docker run --rm dj-cativeiro:ci python -m pip check
+        run: docker run --rm discord-music-bot:ci python -m pip check
 
       - name: Executar testes
-        run: docker run --rm dj-cativeiro:ci python -m unittest discover -s tests -v
+        run: docker run --rm discord-music-bot:ci python -m unittest discover -s tests -v

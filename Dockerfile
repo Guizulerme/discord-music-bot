@@ -32,10 +32,10 @@ COPY utils/ ./utils/
 COPY tests/ ./tests/
 
 # Usuário sem privilégios administrativos
-RUN useradd --create-home --uid 10001 cativeiro \
+RUN useradd --create-home --uid 10001 musicbot \
     && mkdir -p /app/data /app/logs \
-    && chown -R cativeiro:cativeiro /app
+    && chown -R musicbot:musicbot /app
 
-USER cativeiro
+USER musicbot
 
 CMD ["python", "main.py"]

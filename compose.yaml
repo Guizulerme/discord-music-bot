@@ -1,12 +1,12 @@
 
 services:
-  dj-cativeiro:
+  discord-music-bot:
     build:
       context: .
       dockerfile: Dockerfile
 
-    image: dj-cativeiro:1.0.1
-    container_name: dj-cativeiro
+    image: discord-music-bot:1.0.1
+    container_name: discord-music-bot
 
     env_file:
       - .env

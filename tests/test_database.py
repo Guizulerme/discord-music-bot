@@ -18,6 +18,10 @@ class DatabaseTests(unittest.TestCase):
         self.db.initialize()
         self.assertEqual(len(self.db.get_history(1)), 1)
 
+    def test_default_path_keeps_legacy_database(self):
+        project = Path(__file__).resolve().parents[1]
+        self.assertEqual(Database().path, project / 'data' / 'dj_cativeiro.db')
+
     def test_persistence(self):
         self.db.record_play(1, 'Faixa A', 'https://example.org/a')
         reopened = Database(self.path)
