@@ -8,10 +8,10 @@ from dotenv import load_dotenv
 from utils.logging_setup import configure_logging, log_failure
 from utils.interaction_errors import handle_interaction_error
 
-logger = logging.getLogger('dj_cativeiro.main')
+logger = logging.getLogger('music_bot.main')
 
 
-class DJCativeiro(commands.Bot):
+class MusicBot(commands.Bot):
 
     async def setup_hook(self):
         await self.load_extension('cogs.music')
@@ -37,13 +37,13 @@ class DJCativeiro(commands.Bot):
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = DJCativeiro(
+bot = MusicBot(
     command_prefix='!',
     intents=intents
 )
 
 
-@bot.tree.command(name='ping', description='Verifica se o DJ está vivo.')
+@bot.tree.command(name='ping', description='Verifica a latência do bot.')
 async def ping(interaction: discord.Interaction):
     latency = round(bot.latency * 1000)
 

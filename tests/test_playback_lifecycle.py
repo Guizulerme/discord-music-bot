@@ -39,7 +39,7 @@ class PlaybackLifecycleTests(unittest.IsolatedAsyncioTestCase):
             patch('services.player.discord.FFmpegPCMAudio', return_value=source),
             patch('services.player.PLAYBACK_STALL_TIMEOUT', 0.03),
             patch('services.player.AUDIO_CLEANUP_TIMEOUT', 0.1),
-            self.assertLogs('dj_cativeiro.player', level='ERROR'),
+            self.assertLogs('music_bot.player', level='ERROR'),
         ):
             player.play_next(voice)
             await asyncio.wait_for(player.task, timeout=2)
@@ -81,7 +81,7 @@ class PlaybackLifecycleTests(unittest.IsolatedAsyncioTestCase):
         with (
             patch('services.player.PrefetchCache', return_value=cache),
             patch.object(player, '_play_file', new=AsyncMock(return_value=(None, 10))),
-            self.assertLogs('dj_cativeiro.player', level='ERROR'),
+            self.assertLogs('music_bot.player', level='ERROR'),
         ):
             player.play_next(voice)
             await asyncio.wait_for(player.task, timeout=2)

@@ -5,7 +5,7 @@ import traceback
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-LOGGER_NAME = 'dj_cativeiro'
+LOGGER_NAME = 'music_bot'
 LOG_DIRECTORY = Path(__file__).resolve().parents[1] / 'logs'
 
 

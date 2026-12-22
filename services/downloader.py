@@ -6,7 +6,7 @@ from pathlib import Path
 
 from config import DOWNLOAD_MAX_SIZE, DOWNLOAD_TIMEOUT
 
-logger = logging.getLogger('dj_cativeiro.downloader')
+logger = logging.getLogger('music_bot.downloader')
 
 # Resolve executáveis, diretórios temporários, certificados e locale.
 DOWNLOAD_ENV_KEYS = {

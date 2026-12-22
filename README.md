@@ -1,8 +1,8 @@
-# DJ Cativeiro
+# Discord Music Bot
 
-Bot de música para Discord desenvolvido em Python, com gerenciamento de filas, playlists, painel interativo e persistência de dados. Criado para o servidor pessoal como projeto de aprendizado de desenvolvimento backend, arquitetura modular, testes automatizados e containerização.
+Bot de música de código aberto para Discord, desenvolvido em Python, com filas, playlists, painel interativo e persistência de dados. Cada pessoa pode hospedar a própria instância. O projeto começou como um exercício de desenvolvimento backend, arquitetura modular, testes automatizados e containerização. O DJ Cativeiro continua como instalação personalizada do servidor Boca de LAN.
 
-> O projeto pode ser executado localmente com Docker. A hospedagem em um servidor remoto e a integração com Spotify não fazem parte da versão inicial.
+> O projeto pode ser executado localmente com Docker. A integração com Spotify ainda não está disponível.
 
 ## Funcionalidades
 
@@ -36,7 +36,7 @@ Use apenas conteúdo para o qual você tenha autorização de acesso, download e
 ## Arquitetura
 
 ```text
-DJ Cativeiro/
+discord-music-bot/
 ├── cogs/                    # Comandos, eventos e controle de voz
 ├── services/                # Regras da aplicação e serviços
 │   ├── audio.py
@@ -65,6 +65,13 @@ DJ Cativeiro/
 O fluxo principal separa a recepção de pedidos no Discord, a validação e extração de metadados, o gerenciamento da fila e a preparação temporária do áudio. Os componentes de interface são mantidos separados da lógica do player. O SQLite armazena configurações e histórico; a fila em execução permanece em memória.
 
 ## Instalação
+
+Para uma instalação nova, clone o [repositório no GitHub](https://github.com/Guizulerme/discord-music-bot):
+
+```bash
+git clone https://github.com/Guizulerme/discord-music-bot.git
+cd discord-music-bot
+```
 
 ### 1. Configurar o bot no Discord
 
@@ -102,32 +109,32 @@ Na raiz do projeto:
 
 ```bash
 docker compose config --quiet
-docker compose up -d --build
+docker compose up -d --build discord-music-bot
 ```
 
 Consulte o estado e os logs:
 
 ```bash
-docker compose ps
-docker compose logs -f
+docker compose ps discord-music-bot
+docker compose logs -f discord-music-bot
 ```
 
 Para interromper o bot:
 
 ```bash
-docker compose stop
+docker compose stop discord-music-bot
 ```
 
 Para iniciar novamente:
 
 ```bash
-docker compose start
+docker compose start discord-music-bot
 ```
 
 Após alterações no código, reconstrua a imagem:
 
 ```bash
-docker compose up -d --build
+docker compose up -d --build discord-music-bot
 ```
 
 Também é possível iniciar e parar o container pela interface do Docker Desktop. O computador hospedeiro e o Docker Engine precisam permanecer ligados. Docker não é um serviço de hospedagem remota.
@@ -176,12 +183,26 @@ Esses diretórios não devem ser versionados. Faça backups do banco de dados co
 
 A persistência do histórico e das configurações não significa que a fila de reprodução seja recuperada após desligar o bot.
 
+### Atualizar uma instalação do DJ Cativeiro
+
+1. Atualize os arquivos do projeto no diretório da instalação existente. Preserve o `.env` e os diretórios `data/` e `logs/`. Se precisar mudar de diretório, copie esses arquivos com a instância antiga parada antes de iniciar a nova.
+2. Pare a instância antiga. Para o container padrão, use `docker stop --timeout 30 dj-cativeiro`. Se você personalizou o nome, use o nome que aparece em `docker ps -a`. Se o bot roda diretamente no Python, encerre o processo antigo. Confirme que nenhuma instância ainda usa o mesmo token antes de continuar.
+3. Com o bot parado, faça backup de `data/` e `logs/`. Em Linux, mantenha as permissões de escrita para o UID `10001`.
+4. Valide a configuração com `docker compose config --quiet` e inicie somente o serviço novo com `docker compose up -d --build discord-music-bot`. Confira `docker compose ps discord-music-bot`, os logs e um painel já publicado no Discord. O container antigo pode ficar parado durante a conferência. Para voltar a usá-lo, pare primeiro o serviço novo.
+
+### Compatibilidade com instalações existentes
+
+- `data/dj_cativeiro.db` mantém o caminho e o esquema existentes. O histórico, as estatísticas, as configurações e os dados dos painéis continuam no mesmo banco.
+- `logs/dj_cativeiro.log` mantém a continuidade do arquivo e da rotação. As novas entradas do aplicativo usam o namespace `music_bot`.
+- Os nove identificadores `dj_cativeiro:*` são usados pelos botões dos painéis já publicados. Eles permanecem válidos, assim como os nomes dos comandos slash.
+
 ## Testes
 
-Executar os testes dentro do ambiente Docker:
+Para testar com Docker, construa uma imagem separada e execute a suíte em um container descartável, sem montar os dados da instalação nem fornecer o token:
 
 ```bash
-docker compose run --rm --no-deps dj-cativeiro python -m unittest discover -s tests -v
+docker build -t discord-music-bot:ci .
+docker run --rm discord-music-bot:ci python -m unittest discover -s tests -v
 ```
 
 Ou, com as dependências instaladas no ambiente virtual:

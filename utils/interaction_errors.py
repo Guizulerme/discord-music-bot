@@ -6,7 +6,7 @@ import discord
 
 from utils.logging_setup import log_failure
 
-logger = logging.getLogger('dj_cativeiro.interactions')
+logger = logging.getLogger('music_bot.interactions')
 
 
 async def handle_interaction_error(interaction, error, *, source):

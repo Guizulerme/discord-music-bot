@@ -9,7 +9,7 @@ from views.embeds import panel_embed
 from views.music_panel import MusicView
 from utils.logging_setup import log_failure
 
-logger = logging.getLogger('dj_cativeiro.panel')
+logger = logging.getLogger('music_bot.panel')
 
 
 class PanelManager:
